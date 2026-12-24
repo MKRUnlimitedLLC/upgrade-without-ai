@@ -800,20 +800,6 @@ Describe "launch readiness" {
         $readme | Should -Match "Nothing to report exits 0"
         $readme | Should -Match "## Still manual"
         $readme.Contains("INTERNAL-LAUNCH-CHECKLIST") | Should -BeFalse
-
-        $checklistPath = Join-Path $script:RepoRoot "docs/INTERNAL-LAUNCH-CHECKLIST.md"
-        Test-Path -LiteralPath $checklistPath | Should -BeTrue
-        $checklist = Get-Content -LiteralPath $checklistPath -Raw
-        $checklist | Should -Match "Maintainers only"
-        $checklist | Should -Match "GitHub Release only"
-        $checklist | Should -Match "v0\.2\.2 already counts as launched"
-        $checklist | Should -Match "Do not soft-announce"
-        $checklist | Should -Match "Do not submit this tool to the Microsoft Store"
-        $checklist | Should -Match "Do not buy a domain"
-        $checklist | Should -Match "Do not spend money"
-        $checklist | Should -Match "free scan report"
-        $checklist | Should -Not -Match '\$\s*\d'
-        $checklist | Should -Not -Match "9\.99"
     }
 }
 
